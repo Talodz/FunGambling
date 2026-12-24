@@ -14,10 +14,10 @@ void FunGambling(){
     bool invalid_choice = true;
     
     while(game_continue){
-        show_menu(); //menu
+        show_menu();
 
         while(invalid_choice){
-            cin.getline(choice,101); //nhap lua chon
+            cin.getline(choice,101);
             choose(choice, invalid_choice, game_continue);
         }
 
@@ -26,8 +26,6 @@ void FunGambling(){
 
     cout << "End" << endl;
 }
-
-
 
 void show_menu(){
     cout << "Let's Roll !" << endl;
@@ -40,6 +38,7 @@ void show_menu(){
 }
 
 void choose(char choice[], bool &invalid_choice, bool &game_continue){
+    uncapitalize_word(choice);
     if(strcmp(choice,"1") == 0 || strcmp(choice,"roll") == 0){
         //choice 1
         cout << "test 1 ok" << endl;
@@ -68,6 +67,13 @@ void choose(char choice[], bool &invalid_choice, bool &game_continue){
     }
 
     invalid_choice = false;
-    cout << invalid_choice << " " << game_continue << endl;
+}
+
+void uncapitalize_word(char sentence[]){
+    for(int i = 0; sentence[i] != '\0'; i++){
+        if(sentence[i] >= 'A' && sentence[i] <= 'Z'){
+            sentence[i] = sentence[i] + 32;
+        }
+    }
 }
 
