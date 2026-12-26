@@ -142,7 +142,20 @@ void remove(){
 }
 
 void check(){
-    cout << "check updating..." << endl;
+    check_files();
+    ifstream f("data.txt");
+    if(!f.is_open()){
+        cerr << "cannot open data.txt" << endl;
+        return;
+    }
+    char line[151];
+    int i = 1;
+    cout <<"=============== List ===============" << endl;
+    while(f.getline(line,150)){
+        cout << i << ". " << line << endl;
+        i++;
+    }
+    cout << endl;
 }
 
 void roll(){
@@ -171,18 +184,23 @@ void create_dataFile(){
 //mỗi khi dùng một chức năng, check_files() đảm bảo luôn có các file cần thiết để thực thi
 void check_files(){
     ifstream checkQuantity("quantity.txt");
-    if(!checkQuantity.is_open()){
-        create_quantityFile();
-    }
-    else{
-        checkQuantity.close();
-    }
-
     ifstream checkData("data.txt");
-    if(!checkData.is_open()){
+    if(!checkQuantity.is_open() && !checkData.is_open()){
+        create_quantityFile();
+        create_dataFile();
+    }
+    else if(!checkQuantity.is_open() && checkData.is_open()){
+        checkData.close();
+        create_quantityFile();
+        create_dataFile();
+    }
+    else if(checkQuantity.is_open() && !checkData.is_open()){
+        checkQuantity.close();
+        create_quantityFile();
         create_dataFile();
     }
     else{
+        checkQuantity.close();
         checkData.close();
     }
 }
