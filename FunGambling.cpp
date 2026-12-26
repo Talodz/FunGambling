@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "Feature.h"
 #include <cstring>
+#include <cstdio>
 
 using namespace std;
 
@@ -87,7 +88,7 @@ void add(){
     check_files();
     bool cond1,cond2;
     cond1 = add_sentence(reward);
-    cond2 = quantity_increase_by_one();
+    cond2 = quantity_plus_or_minor_by_one();
     if(cond1 && cond2){
         cout << "Added successfully !" << endl;
     }
@@ -114,7 +115,7 @@ bool add_sentence(char reward[]){
     return true;
 }
 
-bool quantity_increase_by_one(){
+bool quantity_plus_or_minor_by_one(bool plus){
     int n;
     ifstream f("quantity.txt");
     if(!f.is_open()){
@@ -124,7 +125,9 @@ bool quantity_increase_by_one(){
     f >> n;
     f.close();
 
-    n++;
+    if(plus) n++;
+    else n--;
+    
 
     ofstream fout("quantity.txt");
     if(!fout.is_open()){
@@ -137,8 +140,99 @@ bool quantity_increase_by_one(){
     return true;
 }
 
+int get_the_quatity(){
+    int n;
+    check_files();
+    ifstream f("quantity.txt");
+    if(!f.is_open()){
+        cerr << "cannot open quantity.txt";
+        return 0;
+    }
+    f >> n;
+    f.close();
+    return n;
+}
+
 void remove(){
-    cout << "remove updating..." << endl;
+    int n = get_the_quatity();
+    if(n == 0){
+        cout << "There is nothing too remove" << endl;
+        return;
+    }
+    check();
+    int choice;
+    while(true){
+        choice = only_Integer_input();
+
+        if(choice <= n && choice > 0) break;
+
+        cout << "Invalid choice, please choose again" << endl;
+    }
+
+    ifstream fin("data.txt");
+    ofstream fout("dataBuffer.txt");
+    char lineBuffer[151];
+
+    if(!fin.is_open() || !fout.is_open()){
+        cerr << "cannot open data or databuffer" << endl;
+        return;
+    }
+
+    for(int i = 1; i <= n; i++){
+        fin.getline(lineBuffer,151);
+        if(i == choice) continue;
+        fout << lineBuffer << endl;
+    }
+    fin.close();
+    fout.close();
+
+    remove("data.txt");
+    rename("dataBuffer.txt","data.txt");
+    quantity_plus_or_minor_by_one(false);
+    cout << "remove successfully" << endl;
+}
+
+int only_Integer_input(){
+    char line[10];
+    bool is_valid = true;
+    bool is_longer_than_nothing = false;
+    while(true){
+        cout << "choose the number you want to remove : ";
+        cin.getline(line,10);
+
+        if(cin.fail()){ //trường hợp nhập quá dài
+            cin.clear();
+            cin.ignore(1000,'\n');
+            cout << "Too long, please type again" << endl;
+            continue;
+        }
+        
+        for(int i = 0; line[i] != '\0' ;i++){ //check xem nếu có ký tự không hợp lệ
+            is_longer_than_nothing = true;
+            if(line[i] < '0' || line[i] >'9'){
+                is_valid = false;
+                break;
+            }
+        }
+
+        if(is_valid && is_longer_than_nothing) break; //nhập hợp lệ
+
+        cout << "Invalid number, please type again\n";
+        is_valid = true;
+        is_longer_than_nothing = false;
+    }
+
+    return string_to_integer(line);
+}
+
+int string_to_integer(char number[]){
+    int ten = 1;
+    int sum = 0;
+    for(int i = strlen(number)-1; i >= 0; i--){
+        sum = (number[i] - 48) * ten + sum;
+        ten = ten * 10;
+    }
+    return sum;
 }
 
 void check(){
@@ -204,7 +298,6 @@ void check_files(){
         checkData.close();
     }
 }
-
 
 
 void uncapitalize_word(char sentence[]){

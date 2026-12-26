@@ -14,9 +14,15 @@ void add();
 
 bool add_sentence(char reward[]);
 
-bool quantity_increase_by_one();
+bool quantity_plus_or_minor_by_one(bool plus = true);
+
+int get_the_quatity();
 
 void remove();
+
+int only_Integer_input();
+
+int string_to_integer(char number[]);
 
 void check();
 
