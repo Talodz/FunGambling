@@ -17,7 +17,17 @@ void FunGambling(){
         show_menu();
 
         while(invalid_choice){
-            cin.getline(choice,101);
+            
+            while(true){
+                cout << "> ";
+                cin.getline(choice,101);
+                if(cin.fail()){
+                    cout << "ERROR : too long sentence\n";
+                    cin.clear();
+                    cin.ignore(1000,'\n');
+                }
+                else break;
+            }
             choose(choice, invalid_choice, game_continue);
         }
 
@@ -34,40 +44,150 @@ void show_menu(){
     cout << "[3] Add"      << endl;
     cout << "[4] Remove"   << endl;
     cout << "[5] Quit"     << endl << endl;
-    cout << "> ";
 }
 
 void choose(char choice[], bool &invalid_choice, bool &game_continue){
+
     uncapitalize_word(choice);
-    if(strcmp(choice,"1") == 0 || strcmp(choice,"roll") == 0){
-        //choice 1
-        cout << "test 1 ok" << endl;
-    }
-    else if (strcmp(choice,"2") == 0 || strcmp(choice,"check") == 0){
-        //choice 2
-        cout << "test 2 ok" << endl;
-    }
-    else if(strcmp(choice,"3") == 0 || strcmp(choice,"add") == 0){
-        //choice 3
-        cout << "test 3 ok" << endl;
-    }
-    else if(strcmp(choice,"4") == 0 || strcmp(choice,"remove") == 0){
-        //choice 4
-        cout << "test 4 ok" << endl;
-    }
-    else if(strcmp(choice,"5") == 0 || strcmp(choice,"quit") == 0){
-        //choice 5
-        cout << "test 5 ok" << endl;
-        game_continue = false;
-    }
+
+    if(strcmp(choice,"1") == 0 || strcmp(choice,"roll") == 0) roll();
+    
+    else if(strcmp(choice,"2") == 0 || strcmp(choice,"check") == 0) check();
+
+    else if(strcmp(choice,"3") == 0 || strcmp(choice,"add") == 0) add();
+
+    else if(strcmp(choice,"4") == 0 || strcmp(choice,"remove") == 0) remove();
+
+    else if(strcmp(choice,"5") == 0 || strcmp(choice,"quit") == 0) game_continue = false;
+
     else{
         cout << "Invalid choice, please choose again." << endl;
-        cout << "> ";
         return;
     }
 
     invalid_choice = false;
 }
+
+void add(){
+    
+    char reward[151];
+    cout << "Write something \n";
+    while(true){
+        cout << "> ";
+        cin.getline(reward,151);
+        if(cin.fail()){
+            cout << "Cannot add this sentence, your sentence must be <= 150 characters. \n";
+            cin.clear();
+            cin.ignore(1000,'\n');
+            continue;
+        }
+        
+        break;
+    }
+    check_files();
+    bool cond1,cond2;
+    cond1 = add_sentence(reward);
+    cond2 = quantity_increase_by_one();
+    if(cond1 && cond2){
+        cout << "Added successfully !" << endl;
+    }
+    else if(cond1 && !cond2){
+        cout << "ERROR : cannot update quantity" << endl;
+    }
+    else if(!cond1 && cond2){
+        cout << "ERROR : cannot add sentence" << endl;
+    }
+    else{
+        cout << "ERROR : cannot add" << endl;
+    }
+    
+}
+
+bool add_sentence(char reward[]){
+    ofstream f("data.txt",ios::app);
+    if(!f.is_open()){
+        cerr << "cannot open data.txt" << endl;
+        return false;
+    }
+    f << reward << endl;
+    f.close();
+    return true;
+}
+
+bool quantity_increase_by_one(){
+    int n;
+    ifstream f("quantity.txt");
+    if(!f.is_open()){
+        cerr << "cannot open quantity.txt";
+        return false;
+    }
+    f >> n;
+    f.close();
+
+    n++;
+
+    ofstream fout("quantity.txt");
+    if(!fout.is_open()){
+        cerr << "cannot open quantity.txt";
+        return false;
+    }
+    fout << n;
+    fout.close();
+
+    return true;
+}
+
+void remove(){
+    cout << "remove updating..." << endl;
+}
+
+void check(){
+    cout << "check updating..." << endl;
+}
+
+void roll(){
+    cout << "roll updating..." << endl;
+}
+
+void create_quantityFile(){
+    ofstream file("quantity.txt");
+    if(!file.is_open()){
+        cerr << "Cannot open quantity.txt" << endl;
+        return;
+    }
+    file << "0";
+    file.close();
+}
+
+void create_dataFile(){
+    ofstream file("data.txt");
+    if(!file.is_open()){
+        cerr << "Cannot open data.txt" << endl;
+        return;
+    }
+    file.close();
+}
+
+//mỗi khi dùng một chức năng, check_files() đảm bảo luôn có các file cần thiết để thực thi
+void check_files(){
+    ifstream checkQuantity("quantity.txt");
+    if(!checkQuantity.is_open()){
+        create_quantityFile();
+    }
+    else{
+        checkQuantity.close();
+    }
+
+    ifstream checkData("data.txt");
+    if(!checkData.is_open()){
+        create_dataFile();
+    }
+    else{
+        checkData.close();
+    }
+}
+
+
 
 void uncapitalize_word(char sentence[]){
     for(int i = 0; sentence[i] != '\0'; i++){
