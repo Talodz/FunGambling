@@ -6,6 +6,7 @@
 #include "Feature.h"
 #include <cstring>
 #include <cstdio>
+#include <iomanip>
 
 using namespace std;
 
@@ -40,12 +41,9 @@ void FunGambling(){
 }
 
 void show_menu(){
-    cout << "Let's Roll !" << endl;
-    cout << "[1] Roll"     << endl;
-    cout << "[2] Check"    << endl;
-    cout << "[3] Add"      << endl;
-    cout << "[4] Remove"   << endl;
-    cout << "[5] Quit"     << endl << endl;
+    cout << right << setw(27) << "Let's Roll !" << endl;
+    cout << left << setw(15) << "[1] Roll" << left << setw(15) << "[2] Check" << left << setw(15) << "[3] Add" << endl;
+    cout << left << setw(15) << "[4] Remove" << left << setw(15) << "[5] Quit" << endl;
 }
 
 void choose(char choice[], bool &invalid_choice, bool &game_continue){
