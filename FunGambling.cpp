@@ -10,6 +10,7 @@
 using namespace std;
 
 void FunGambling(){
+    srand(time(NULL));
     char choice[101];
     bool game_continue = true;
     bool invalid_choice = true;
@@ -253,7 +254,29 @@ void check(){
 }
 
 void roll(){
-    cout << "roll updating..." << endl;
+    int n = get_the_quatity();
+    if(n == 0){
+        cout << "There is nothing to roll" << endl;
+        return;
+    }
+    
+    int random = rand() % n + 1 ;
+
+    char line[151];
+    ifstream f("data.txt");
+    if(!f.is_open()){
+        cerr << "cannot open data.txt" << endl;
+        return;
+    }
+
+    for(int i = 1; i <= n; i++){
+        f.getline(line,151);
+        if(i == random){
+            cout << "your reward is >>>>> " << line << " !!!" << endl;
+            break;
+        }
+    }
+    f.close();
 }
 
 void create_quantityFile(){
