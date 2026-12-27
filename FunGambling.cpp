@@ -3,12 +3,16 @@
 #include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <thread>   
+#include <chrono>   
 #include "Feature.h"
 #include <cstring>
 #include <cstdio>
 #include <iomanip>
 
 using namespace std;
+using namespace std::this_thread;
+using namespace std::chrono;
 
 void FunGambling(){
     srand(time(NULL));
@@ -22,15 +26,17 @@ void FunGambling(){
         while(invalid_choice){
             
             while(true){
-                cout << "> ";
+                cout << BOLD << "> ";
                 cin.getline(choice,101);
                 if(cin.fail()){
-                    cout << "ERROR : too long sentence\n";
+                    cout << ERROR_STYLE << "ERROR : too long sentence\n" << RESET;
                     cin.clear();
                     cin.ignore(1000,'\n');
                 }
                 else break;
             }
+            cout << RESET << endl;
+            
             choose(choice, invalid_choice, game_continue);
         }
 
@@ -41,9 +47,12 @@ void FunGambling(){
 }
 
 void show_menu(){
-    cout << right << setw(27) << "Let's Roll !" << endl;
-    cout << left << setw(15) << "[1] Roll" << left << setw(15) << "[2] Check" << left << setw(15) << "[3] Add" << endl;
-    cout << left << setw(15) << "[4] Remove" << left << setw(15) << "[5] Quit" << endl;
+    cout << BG_BLUE << BOLD << "                   Let's Roll !                  " << RESET << endl;
+    cout <<  GREEN << BOLD << left << setw(15) << "[1] Roll" << RESET
+         << LIGHTBLUE << BOLD << left << setw(15) << "[2] Check" << RESET
+         << PURPLE << BOLD << left << setw(15) << "[3] Add" << RESET << endl;
+    cout << ORANGE << BOLD << left << setw(15) << "[4] Remove" << RESET
+         << RED << BOLD << left << setw(15) << "[5] Quit" << RESET << endl;
 }
 
 void choose(char choice[], bool &invalid_choice, bool &game_continue){
@@ -254,7 +263,7 @@ void check(){
 void roll(){
     int n = get_the_quatity();
     if(n == 0){
-        cout << "There is nothing to roll" << endl;
+        cout << DIM << ITALIC << "There is nothing to roll" << RESET << endl;
         return;
     }
     
@@ -263,14 +272,22 @@ void roll(){
     char line[151];
     ifstream f("data.txt");
     if(!f.is_open()){
-        cerr << "cannot open data.txt" << endl;
+        cerr << ERROR_STYLE << "cannot open data.txt" << RESET << endl;
         return;
     }
 
     for(int i = 1; i <= n; i++){
         f.getline(line,151);
         if(i == random){
-            cout << "your reward is >>>>> " << line << " !!!" << endl;
+            cout << BOLD << BLACK << BG_GOLD << " Your reward is " << RESET << flush;
+            int sec = 0;
+            for(int i = 0; i < 40 ;i++){
+                sleep_for(milliseconds(sec));
+                cout << YELLOW << "." << flush;
+                sec = 0.28*i*i;
+            }
+            cout << " ";
+            cout << BOLD << BLACK << BG_GOLD << " "<< line << " !!! "  << RESET << endl << endl;
             break;
         }
     }
