@@ -70,7 +70,7 @@ void choose(char choice[], bool &invalid_choice, bool &game_continue){
     else if(strcmp(choice,"5") == 0 || strcmp(choice,"quit") == 0) game_continue = false;
 
     else{
-        cout << "Invalid choice, please choose again." << endl;
+        cout << RED<< "Invalid choice, please choose again." <<RESET << endl;
         return;
     }
 
@@ -80,12 +80,12 @@ void choose(char choice[], bool &invalid_choice, bool &game_continue){
 void add(){
     
     char reward[151];
-    cout << "Write something \n";
+    cout << DIM << "Write something \n" <<RESET;
     while(true){
         cout << "> ";
         cin.getline(reward,151);
         if(cin.fail()){
-            cout << "Cannot add this sentence, your sentence must be <= 150 characters. \n";
+            cout << RED << "Cannot add this sentence, your sentence must be <= 150 characters. \n" << RESET;
             cin.clear();
             cin.ignore(1000,'\n');
             continue;
@@ -98,16 +98,16 @@ void add(){
     cond1 = add_sentence(reward);
     cond2 = quantity_plus_or_minor_by_one();
     if(cond1 && cond2){
-        cout << "Added successfully !" << endl;
+        cout << GREEN<< "Added successfully !" << RESET<< endl << endl;
     }
     else if(cond1 && !cond2){
-        cout << "ERROR : cannot update quantity" << endl;
+        cout <<ERROR_STYLE << "ERROR : cannot update quantity" << RESET << endl;
     }
     else if(!cond1 && cond2){
-        cout << "ERROR : cannot add sentence" << endl;
+        cout << ERROR_STYLE << "ERROR : cannot add sentence" <<RESET << endl;
     }
     else{
-        cout << "ERROR : cannot add" << endl;
+        cout << ERROR_STYLE << "ERROR : cannot add" << RESET << endl;
     }
     
 }
@@ -127,7 +127,7 @@ bool quantity_plus_or_minor_by_one(bool plus){
     int n;
     ifstream f("quantity.txt");
     if(!f.is_open()){
-        cerr << "cannot open quantity.txt";
+        cerr <<  ERROR_STYLE << "cannot open quantity.txt" << RESET << endl;
         return false;
     }
     f >> n;
@@ -139,7 +139,7 @@ bool quantity_plus_or_minor_by_one(bool plus){
 
     ofstream fout("quantity.txt");
     if(!fout.is_open()){
-        cerr << "cannot open quantity.txt";
+        cerr << ERROR_STYLE  << "cannot open quantity.txt" << RESET << endl;
         return false;
     }
     fout << n;
@@ -153,7 +153,7 @@ int get_the_quatity(){
     check_files();
     ifstream f("quantity.txt");
     if(!f.is_open()){
-        cerr << "cannot open quantity.txt";
+        cerr << ERROR_STYLE<< "cannot open quantity.txt" << RESET << endl;
         return 0;
     }
     f >> n;
@@ -164,7 +164,7 @@ int get_the_quatity(){
 void remove(){
     int n = get_the_quatity();
     if(n == 0){
-        cout << "There is nothing too remove" << endl;
+        cout << DIM << "There is nothing to remove" << RESET << endl << endl;
         return;
     }
     check();
@@ -174,7 +174,7 @@ void remove(){
 
         if(choice <= n && choice > 0) break;
 
-        cout << "Invalid choice, please choose again" << endl;
+        cout << RED << "Invalid choice, please choose again" <<RESET << endl;
     }
 
     ifstream fin("data.txt");
@@ -182,7 +182,7 @@ void remove(){
     char lineBuffer[151];
 
     if(!fin.is_open() || !fout.is_open()){
-        cerr << "cannot open data or databuffer" << endl;
+        cerr << ERROR_STYLE << "cannot open data or databuffer" << RESET << endl;
         return;
     }
 
@@ -197,7 +197,7 @@ void remove(){
     remove("data.txt");
     rename("dataBuffer.txt","data.txt");
     quantity_plus_or_minor_by_one(false);
-    cout << "remove successfully" << endl;
+    cout << GREEN << "remove successfully" << RESET << endl << endl;
 }
 
 int only_Integer_input(){
@@ -211,7 +211,7 @@ int only_Integer_input(){
         if(cin.fail()){ //trường hợp nhập quá dài
             cin.clear();
             cin.ignore(1000,'\n');
-            cout << "Too long, please type again" << endl;
+            cout << RED << "Too long, please type again" << RESET << endl;
             continue;
         }
         
@@ -225,7 +225,7 @@ int only_Integer_input(){
 
         if(is_valid && is_longer_than_nothing) break; //nhập hợp lệ
 
-        cout << "Invalid number, please type again\n";
+        cout << RED << "Invalid number, please type again\n" << RESET;
         is_valid = true;
         is_longer_than_nothing = false;
     }
@@ -247,23 +247,24 @@ void check(){
     check_files();
     ifstream f("data.txt");
     if(!f.is_open()){
-        cerr << "cannot open data.txt" << endl;
+        cerr << RED << "cannot open data.txt" << RESET << endl;
         return;
     }
     char line[151];
     int i = 1;
-    cout <<"=============== List ===============" << endl;
+    cout << BOLD << "======================= List =======================" << endl;
     while(f.getline(line,150)){
         cout << i << ". " << line << endl;
         i++;
     }
+    cout << RESET;
     cout << endl;
 }
 
 void roll(){
     int n = get_the_quatity();
     if(n == 0){
-        cout << DIM << ITALIC << "There is nothing to roll" << RESET << endl;
+        cout << DIM << ITALIC << "There is nothing to roll" << RESET << endl << endl;
         return;
     }
     
@@ -280,7 +281,7 @@ void roll(){
         f.getline(line,151);
         if(i == random){
             cout << BOLD << BLACK << BG_GOLD << " Your reward is " << RESET << flush;
-            int sec = 0;
+            int sec = 20;
             for(int i = 0; i < 40 ;i++){
                 sleep_for(milliseconds(sec));
                 cout << YELLOW << "." << flush;
@@ -297,7 +298,7 @@ void roll(){
 void create_quantityFile(){
     ofstream file("quantity.txt");
     if(!file.is_open()){
-        cerr << "Cannot open quantity.txt" << endl;
+        cerr << ERROR_STYLE << "Cannot open quantity.txt" <<RESET << endl;
         return;
     }
     file << "0";
@@ -307,7 +308,7 @@ void create_quantityFile(){
 void create_dataFile(){
     ofstream file("data.txt");
     if(!file.is_open()){
-        cerr << "Cannot open data.txt" << endl;
+        cerr << ERROR_STYLE << "Cannot open data.txt" << RESET << endl;
         return;
     }
     file.close();
